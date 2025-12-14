@@ -1,0 +1,155 @@
+<html>
+  <head>
+    <title>Apple Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+
+  <body>
+
+     <ul id="navbar">
+      <li><a class="active" href="index.html">Home</a></li>
+      <li><a href="iphone.html">iPhone</a></li>
+      <li><a href="macbook.html">Macbook</a></li>
+      <li><a href="airpods.html"> Air Pods</a></li>
+      <li><a href="applewatch.html"> Apple Watch</a></li>
+      <li><a class="active" href="shopping.html">Shopping</a></li>
+    </ul>
+
+    <center>
+      <h1>Apple Store</h1>
+      <hr>
+    </center>
+
+    <div id="shopping-header">
+      <h2>Your Basket</h2>
+      
+      <ul id="cart-items">
+        <li>Your basket is currently empty.</li>
+      </ul>
+
+      <hr>
+
+      <div id="cart-total-info">
+        <p>Total Items: <span id="total-items">0</span></p>
+        <p>Subtotal: <span id="subtotal">$0.00</span></p>
+      </div>
+      
+      <button class="checkout-button" onclick="checkout()">Proceed to Checkout</button>
+      <hr>
+    </div>
+
+
+    <div id="product-list">
+
+      <h2>Featured Products</h2>
+
+      <div class="product-card" data-name="iPhone 15 Pro" data-price="999.00">
+        <h3>iPhone 15 Pro</h3>
+        <img src="https://via.placeholder.com/150/007aff/FFFFFF?text=iPhone" alt="iPhone 15 Pro" class="product-img">
+        <p class="price">$999.00</p>
+        <p class="description">Forged in titanium. Stunning display. A17 Pro chip.</p>
+        <button class="add-to-cart-button" onclick="addToCart(this)">Add to Basket</button>
+      </div>
+
+      <div class="product-card" data-name="MacBook Air (M2)" data-price="1099.00">
+        <h3>MacBook Air (M2)</h3>
+        <img src="https://via.placeholder.com/150/ff3b30/FFFFFF?text=MacBook" alt="MacBook Air M2" class="product-img">
+        <p class="price">$1,099.00</p>
+        <p class="description">Supercharged by M2. Thin, light, and powerful.</p>
+        <button class="add-to-cart-button" onclick="addToCart(this)">Add to Basket</button>
+      </div>
+
+      <div class="product-card" data-name="AirPods Pro (2nd Gen)" data-price="249.00">
+        <h3>AirPods Pro (2nd Gen)</h3>
+        <img src="https://via.placeholder.com/150/34c759/000000?text=AirPods" alt="AirPods Pro" class="product-img">
+        <p class="price">$249.00</p>
+        <p class="description">Incredible sound. Active Noise Cancellation.</p>
+        <button class="add-to-cart-button" onclick="addToCart(this)">Add to Basket</button>
+      </div>
+
+      <div class="product-card" data-name="Apple Watch Ultra 2" data-price="799.00">
+        <h3>Apple Watch Ultra 2</h3>
+        <img src="https://via.placeholder.com/150/ffcc00/000000?text=Watch" alt="Apple Watch Ultra 2" class="product-img">
+        <p class="price">$799.00</p>
+        <p class="description">The most rugged and capable Apple Watch.</p>
+        <button class="add-to-cart-button" onclick="addToCart(this)">Add to Basket</button>
+      </div>
+
+    </div>
+
+    <script>
+      // 1. Array to hold the items added to the cart
+      let cart = [];
+
+      // 2. Function to add an item to the cart
+      function addToCart(buttonElement) {
+        // Get the parent product-card element
+        const productCard = buttonElement.closest('.product-card');
+        
+        // Get the name and price from the data attributes
+        const name = productCard.getAttribute('data-name');
+        const price = parseFloat(productCard.getAttribute('data-price'));
+
+        // Add the item to the cart array
+        cart.push({ name: name, price: price });
+        
+        // Update the display of the cart
+        updateCartDisplay();
+        
+        // Give visual feedback
+        buttonElement.innerText = "Added!";
+        setTimeout(() => {
+          buttonElement.innerText = "Add to Basket";
+        }, 800);
+      }
+
+      // 3. Function to update the HTML display of the cart
+      function updateCartDisplay() {
+        const cartItemsList = document.getElementById('cart-items');
+        const totalItemsSpan = document.getElementById('total-items');
+        const subtotalSpan = document.getElementById('subtotal');
+        let subtotal = 0;
+
+        // Clear the current list
+        cartItemsList.innerHTML = '';
+
+        if (cart.length === 0) {
+          cartItemsList.innerHTML = '<li>Your basket is currently empty.</li>';
+        } else {
+          // Loop through the cart array and add items to the list
+          cart.forEach(item => {
+            const listItem = document.createElement('li');
+            listItem.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+            cartItemsList.appendChild(listItem);
+            subtotal += item.price;
+          });
+        }
+        
+        // Update the total items count
+        totalItemsSpan.textContent = cart.length;
+
+        // Update the subtotal
+        subtotalSpan.textContent = `$${subtotal.toFixed(2)}`;
+      }
+      
+      // 4. Function for the mock checkout
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Your basket is empty. Please add items before checking out.");
+          return;
+        }
+
+        const total = document.getElementById('subtotal').textContent;
+        alert(`Checkout initiated! Total amount is ${total}. 
+              \n(This is a mock checkout for your school project.)
+              \nThank you for shopping with Apple!`);
+        
+        // OPTIONAL: Clear the cart after mock checkout
+        cart = [];
+        updateCartDisplay();
+      }
+
+    </script>
+
+  </body>
+</html>
